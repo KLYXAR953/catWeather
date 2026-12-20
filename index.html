@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#10182d">
+    <meta name="description" content="CatWeather — интерактивный кот-синоптик">
+    <title>CatWeather 2.1 Retro</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+    <main class="app">
+
+        <header class="header">
+            <div>
+                <div class="logo">CATWEATHER <span>2.1</span></div>
+                <div class="location">Сочи, Россия 🌴 </div>
+            </div>
+            <div class="live"><span></span> LIVE</div>
+        </header>
+
+        <section class="cat-section">
+            <div class="cat-message" id="advice">
+                Привет! Я твой кот-синоптик 🐈
+            </div>
+
+            <div class="cat-scene" id="catScene">
+                <div class="night-indicator" id="nightIndicator">🌙 Ночь</div>
+                <div class="sleep-effect" id="sleepEffect">Z z z</div>
+                <div class="weather-effect" id="weatherEffect"></div>
+
+                <div class="cat" id="cat">
+                    <svg id="weatherCat" class="cat-svg" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg"
+                        shape-rendering="crispEdges">
+
+                        <!-- Хвост -->
+                        <g id="tail">
+                            <rect x="108" y="104" width="12" height="12" fill="#d97832" />
+                            <rect x="120" y="92" width="12" height="12" fill="#d97832" />
+                            <rect x="132" y="80" width="12" height="12" fill="#d97832" />
+                            <rect x="132" y="68" width="12" height="12" fill="#f3a34f" />
+                            <rect x="120" y="68" width="12" height="12" fill="#f3a34f" />
+                        </g>
+
+                        <!-- Тело -->
+                        <g id="body">
+                            <rect x="44" y="76" width="72" height="60" fill="#e58a3d" />
+                            <rect x="52" y="88" width="56" height="40" fill="#f3a34f" />
+                            <rect x="64" y="104" width="32" height="24" fill="#ffe0ad" />
+                        </g>
+
+                        <!-- Полоски -->
+                        <g fill="#a94e25">
+                            <rect x="52" y="80" width="8" height="16" />
+                            <rect x="100" y="80" width="8" height="16" />
+                            <rect x="60" y="96" width="8" height="8" />
+                            <rect x="92" y="96" width="8" height="8" />
+                        </g>
+
+                        <!-- Лапы -->
+                        <g id="legs" fill="#e58a3d">
+                            <rect x="48" y="128" width="20" height="16" />
+                            <rect x="92" y="128" width="20" height="16" />
+                            <rect x="44" y="140" width="28" height="8" fill="#f3a34f" />
+                            <rect x="88" y="140" width="28" height="8" fill="#f3a34f" />
+                        </g>
+
+                        <!-- Голова -->
+                        <g id="head">
+                            <rect x="36" y="28" width="88" height="68" fill="#e58a3d" />
+                            <rect x="44" y="20" width="72" height="76" fill="#e58a3d" />
+                            <rect x="52" y="16" width="56" height="12" fill="#e58a3d" />
+                            <rect x="32" y="48" width="12" height="28" fill="#e58a3d" />
+                            <rect x="116" y="48" width="12" height="28" fill="#e58a3d" />
+                            <rect x="64" y="28" width="32" height="8" fill="#a94e25" />
+                            <rect x="72" y="36" width="16" height="8" fill="#a94e25" />
+                        </g>
+
+                        <!-- Уши -->
+                        <g id="leftEar">
+                            <rect x="36" y="12" width="28" height="32" fill="#e58a3d" />
+                            01:45
+                            <rect x="44" y="20" width="12" height="16" fill="#f7b0a1" />
+                        </g>
+                        <g id="rightEar">
+                            <rect x="96" y="12" width="28" height="32" fill="#e58a3d" />
+                            <rect x="104" y="20" width="12" height="16" fill="#f7b0a1" />
+                        </g>
+
+                        <!-- Щёки -->
+                        <g fill="#ef9b8b" opacity="0.8">
+                            <rect x="44" y="68" width="16" height="8" />
+                            <rect x="100" y="68" width="16" height="8" />
+                        </g>
+
+                        <!-- Глаза -->
+                        <g id="normalEyes" class="eye-group">
+                            <rect x="56" y="52" width="12" height="16" fill="#38251f" />
+                            <rect x="92" y="52" width="12" height="16" fill="#38251f" />
+                            <rect x="60" y="52" width="4" height="4" fill="#fff" />
+                            <rect x="96" y="52" width="4" height="4" fill="#fff" />
+                        </g>
+
+                        <g id="happyEyes" class="eye-group" style="display:none">
+                            <path d="M54 62 Q62 48 70 62" fill="none" stroke="#38251f" stroke-width="4" />
+                            <path d="M90 62 Q98 48 106 62" fill="none" stroke="#38251f" stroke-width="4" />
+                        </g>
+
+                        <g id="sadEyes" class="eye-group" style="display:none">
+                            <rect x="56" y="56" width="12" height="12" fill="#38251f" />
+                            <rect x="92" y="56" width="12" height="12" fill="#38251f" />
+                            <path d="M54 52 L70 56" stroke="#38251f" stroke-width="4" />
+                            <path d="M90 56 L106 52" stroke="#38251f" stroke-width="4" />
+                        </g>
+
+                        <g id="sleepyEyes" class="eye-group" style="display:none">
+                            <path d="M54 62 Q62 54 70 62" fill="none" stroke="#38251f" stroke-width="4" />
+                            <path d="M90 62 Q98 54 106 62" fill="none" stroke="#38251f" stroke-width="4" />
+                        </g>
+
+                        <g id="scaredEyes" class="eye-group" style="display:none">
+                            <rect x="56" y="48" width="14" height="20" rx="6" fill="#38251f" />
+                            <rect x="90" y="48" width="14" height="20" rx="6" fill="#38251f" />
+                            <rect x="60" y="52" width="5" height="5" fill="#fff" />
+                            <rect x="94" y="52" width="5" height="5" fill="#fff" />
+                        </g>
+
+                        <!-- Закрытые глаза -->
+                        <g id="closedEyes" style="display:none">
+                            <path d="M54 60 L70 60" stroke="#38251f" stroke-width="4" />
+                            <path d="M90 60 L106 60" stroke="#38251f" stroke-width="4" />
+                        </g>
+
+                        <!-- Нос и рот -->
+                        <g id="face">
+                            <rect x="76" y="72" width="8" height="6" fill="#a94e65" />
+                            <path d="M80 78 L80 84 M80 84 Q72 92 66 84 M80 84 Q88 92 94 84" fill="none" stroke="#38251f"
+                                stroke-width="2" />
+                        </g>
+
+                        <!-- Усы -->
+                        <g stroke="#ffe0ad" stroke-width="2">
+                            <path d="M48 76 L28 72" />
+                            <path d="M48 84 L28 88" />
+                            <path d="M112 76 L132 72" />
+                            <path d="M112 84 L132 88" />
+                        </g>
+
+                        <!-- Очки -->
+                        <g id="sunglasses" style="display:none">
+                            <rect x="52" y="48" width="24" height="16" rx="3" fill="#18202c" />
+                            <rect x="84" y="48" width="24" height="16" rx="3" fill="#18202c" />
+                            01:45
+                            <rect x="76" y="52" width="8" height="3" fill="#18202c" />
+                            <path d="M56 52 L68 52" stroke="#8bd8ff" stroke-width="2" />
+                            <path d="M88 52 L100 52" stroke="#8bd8ff" stroke-width="2" />
+                        </g>
+
+                        <!-- Лёгкий шарф -->
+                        <g id="lightScarf" style="display:none">
+                            <rect x="48" y="92" width="64" height="10" fill="#8bd8ff" />
+                            <rect x="92" y="100" width="10" height="28" fill="#8bd8ff" />
+                        </g>
+
+                        <!-- Тёплый шарф -->
+                        <g id="scarf" style="display:none">
+                            <rect x="44" y="90" width="72" height="14" fill="#d94b55" />
+                            <rect x="92" y="100" width="14" height="34" fill="#d94b55" />
+                            <rect x="96" y="108" width="6" height="6" fill="#ffb5a8" />
+                        </g>
+
+                        <!-- Дождевик -->
+                        <g id="raincoat" style="display:none">
+                            <rect x="44" y="92" width="72" height="36" fill="#4a9bd6" />
+                            <rect x="56" y="88" width="48" height="10" fill="#70c8ed" />
+                            <rect x="76" y="96" width="8" height="32" fill="#d8efff" />
+                        </g>
+
+                        <!-- Потягивание лап -->
+                        <g id="stretchPaws" style="display:none">
+                            <rect x="20" y="104" width="28" height="9" fill="#e58a3d" />
+                            <rect x="112" y="104" width="28" height="9" fill="#e58a3d" />
+                            <rect x="16" y="100" width="12" height="9" fill="#f3a34f" />
+                            <rect x="132" y="100" width="12" height="9" fill="#f3a34f" />
+                        </g>
+
+                    </svg>
+                </div>
+
+                <div class="mood-panel">
+                    <div class="mood-heading">
+                        <span>Настроение кота</span>
+                        <span id="moodLabel">Отличное</span>
+                    </div>
+                    <div class="mood-track">
+                        <div class="mood-fill" id="moodFill"></div>
+                    </div>
+                    <div class="mood-caption" id="moodCaption">Кот доволен жизнью 🐾 </div>
+                </div>
+
+                <button class="pet-button" id="petButton">❤️ Погладить кота</button>
+            </div>
+        </section>
+
+        <section class="weather-section">
+            <div class="weather-main">
+                <div id="weatherIcon" class="weather-icon">🌤️ </div>
+                <div>
+                    <div id="temperature" class="temperature">--°</div>
+                    <div id="condition" class="condition">Загружаем погоду...</div>
+                    <div class="feels">Ощущается как <span id="feels">--°</span></div>
+                </div>
+            </div>
+
+            <div class="weather-details">
+                <div class="detail">
+                    <span>💨 </span>
+                    <div>
+                        <div class="detail-label">Ветер</div>
+                        <div id="wind" class="detail-value">--</div>
+                    </div>
+                </div>
+
+                <div class="detail">
+                    <span>💧 </span>
+                    <div>
+                        <div class="detail-label">Влажность</div>
+                        <div id="humidity" class="detail-value">--</div>
+                    </div>
+                </div>
+
+                <div class="detail">
+                    <span>☀️ </span>
+                    <div>
+                        <div class="detail-label">УФ-индекс</div>
+                        <div id="uv" class="detail-value">--</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="forecast-section">
+            01:45
+            <h2>Прогноз на 7 дней</h2>
+            <div id="forecastList" class="forecast-list"></div>
+        </section>
+
+        <section class="extra-weather-section">
+            <h2>ПОГОДНЫЕ ДЕТАЛИ <span>16-BIT</span></h2>
+
+            <div class="weather-grid">
+                <div class="weather-tile moon-tile">
+                    <div class="tile-heading">ФАЗА ЛУНЫ</div>
+                    <div id="moonIcon" class="tile-icon">🌙 </div>
+                    <div id="moonPhase" class="tile-value">Загрузка...</div>
+                </div>
+
+                <div class="weather-tile sunrise-tile">
+                    <div class="tile-heading">ВОСХОД</div>
+                    <div class="tile-icon">🌅 </div>
+                    <div id="sunrise" class="tile-value">--:--</div>
+                    <div class="tile-caption">Солнце над Сочи</div>
+                </div>
+
+                <div class="weather-tile visibility-tile">
+                    <div class="tile-heading">ВИДИМОСТЬ</div>
+                    <div class="tile-icon">👁️ </div>
+                    <div id="visibility" class="tile-value">-- км</div>
+                    <div class="tile-caption">Дальность обзора</div>
+                </div>
+
+                <div class="weather-tile humidity-tile">
+                    <div class="tile-heading">ВЛАЖНОСТЬ</div>
+                    <div class="tile-icon">💧 </div>
+                    <div id="extraHumidity" class="tile-value">--%</div>
+                    <div class="tile-caption">В воздухе</div>
+                </div>
+
+                <div class="weather-tile direction-tile">
+                    <div class="tile-heading">НАПРАВЛЕНИЕ</div>
+                    <div id="windCompass" class="compass">
+                        <span class="compass-n">С</span>
+                        <span class="compass-e">В</span>
+                        <span class="compass-s">Ю</span>
+                        <span class="compass-w">З</span>
+                        <span id="windArrow" class="wind-arrow">↑</span>
+                    </div>
+                    <div id="windDirection" class="tile-value">--</div>
+                </div>
+
+                <div class="weather-tile wind-tile">
+                    <div class="tile-heading">СКОРОСТЬ ВЕТРА</div>
+                    <div class="tile-icon">💨 </div>
+                    <div id="windSpeed" class="tile-value">-- км/ч</div>
+                    <div class="tile-caption">Порывы природы</div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <div id="updated">Ожидаем данные...</div>
+            <button id="update" class="update-button">↻ Обновить погоду</button>
+        </footer>
+
+    </main>
+</body>
+
+</html>
